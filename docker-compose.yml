@@ -4,9 +4,11 @@ services:
     build: .
     command: ["node", "server.js"]
     environment:
+      - SESSION_SECRET=supersecretvaluesupersecretvalue
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - PDF_CONVERTER_URL=http://html-pdf-converter:8001/convert
+      - FILE_VAULT_URL=http://file-vault:3000/file
     links:
       - redis
       - html-pdf-converter
@@ -47,7 +49,7 @@ services:
   file-vault:
     image: quay.io/ukhomeofficedigital/file-vault:3.3.0@sha256:c33b1ba7b1eabceb4dcc86bfa033af84811cbbc1627a076ec19845cc8a4aafd6
     environment:
-      - FILE_VAULT_URL=http://file-vault:3000/file
+      - FILE_VAULT_URL=http://file-vault:3000
     hostname: hof-file-vault
     ports:
       - "3000:3000"
