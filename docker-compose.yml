@@ -9,6 +9,7 @@ services:
       - REDIS_PORT=6379
       - PDF_CONVERTER_URL=http://html-pdf-converter:8001/convert
       - FILE_VAULT_URL=http://file-vault:3000/file
+      - CLAMAV_REST_URL=http://clamav-rest:9000/scan
     links:
       - redis
       - html-pdf-converter

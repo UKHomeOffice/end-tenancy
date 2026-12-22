@@ -86,7 +86,7 @@ spec:
               value: "true"
             {{ end }}
             - name: FILE_EXTENSION_WHITELIST
-              value: "doc,docx,pdf,odt,jpeg,jpg,png"
+              value: "pdf"
             - name: PORT
               value: "3000"
             - name: CLAMAV_REST_URL
