@@ -3,8 +3,6 @@ services:
   app:
     build: .
     command: ["node", "server.js"]
-    env_file:
-      - .env
     environment:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
@@ -47,8 +45,9 @@ services:
     platform: linux/amd64
 
   file-vault:
-    env_file: .env
     image: quay.io/ukhomeofficedigital/file-vault:3.3.0@sha256:c33b1ba7b1eabceb4dcc86bfa033af84811cbbc1627a076ec19845cc8a4aafd6
+    environment:
+      - FILE_VAULT_URL=http://file-vault:3000/file
     hostname: hof-file-vault
     ports:
       - "3000:3000"
