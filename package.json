@@ -10,7 +10,7 @@
     "url": "https://github.com/UKHomeOffice/end-tenancy"
   },
   "engines": {
-    "node": ">=24.22.3 <25.0.0"
+    "node": ">=24.24.0 <25.0.0"
   },
   "license": "./LICENSE",
   "readme": "./README.md",
@@ -33,7 +33,7 @@
     "test:lint": "eslint . --config ./node_modules/eslint-config-hof/default.js",
     "test:snyk": "snyk config set api=SNYK_TOKEN && snyk test",
     "build": "hof-build",
-    "postinstall": "npm run build"
+    "postinstall": "yarn run build"
   },
   "dependencies": {
     "hof": "~24.7.1",

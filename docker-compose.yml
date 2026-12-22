@@ -2,13 +2,14 @@ version: "2"
 services:
   app:
     build: .
+    command: ["node", "server.js"]
     environment:
-      - NODE_ENV=production
+      - SESSION_SECRET=supersecretvaluesupersecretvalue
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - SESSION_SECRET=123456789
       - PDF_CONVERTER_URL=http://html-pdf-converter:8001/convert
-      - CASEWORKER_EMAIL=name@example.com
+      - FILE_VAULT_URL=http://file-vault:3000/file
+      - CLAMAV_REST_URL=http://clamav-rest:9000/scan
     links:
       - redis
       - html-pdf-converter
@@ -20,8 +21,10 @@ services:
   redis:
     image: redis
 
+
   nginx-proxy:
-    image: quay.io/ukhomeofficedigital/nginx-proxy-govuk:v3.0.0.0
+    image: quay.io/ukhomeofficedigital/nginx-proxy-govuk@sha256:4470064d0b1d20ae08c5fd85551576cb687f342a22d6cb456fda9b2c4ce8c8df
+    platform: linux/amd64
     environment:
       - PROXY_SERVICE_HOST=app
       - PROXY_SERVICE_PORT=8080
@@ -42,8 +45,24 @@ services:
       - CHROME_HOST=chrome
     ports:
       - "8001:8001"
-    links:
-      - chrome
+    platform: linux/amd64
 
-  chrome:
-    image: quay.io/ukhomeofficedigital/docker-chrome-headless:v1.0.0
+  file-vault:
+    image: quay.io/ukhomeofficedigital/file-vault:3.3.0@sha256:c33b1ba7b1eabceb4dcc86bfa033af84811cbbc1627a076ec19845cc8a4aafd6
+    environment:
+      - FILE_VAULT_URL=http://localhost:3000
+    hostname: hof-file-vault
+    ports:
+      - "3000:3000"
+
+  clamav-rest:
+    image: ajilaag/clamav-rest:0.5.3
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 9000"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    ports:
+      - "9000:9000"
+
