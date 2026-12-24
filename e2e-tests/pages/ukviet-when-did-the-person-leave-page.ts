@@ -8,6 +8,14 @@ export class ukvietWhenDidThePersonLeavePage extends basePage {
     super(page);
   }
 
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? `Error: When did ${this.person} leave? – Ending a tenancy due to immigration status – GOV.UK`
+      : `When did ${this.person} leave? – Ending a tenancy due to immigration status – GOV.UK`;
+  }
+
   personToLeave(person: string): void {
     this.person = person;
   }
@@ -18,6 +26,6 @@ export class ukvietWhenDidThePersonLeavePage extends basePage {
   }
 
   async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(`When did ${this.person} leave? – Ending a tenancy due to immigration status`);
+    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

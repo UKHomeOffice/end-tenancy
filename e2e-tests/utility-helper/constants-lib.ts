@@ -1,48 +1,57 @@
-export const ConstantsLib = {
-  FULL_NAME: 'HOF TEST',
-  B_FULL_NAME: 'HOF Tenant1',
-  C_FULL_NAME: 'HOF Tenant2',
-  D_FULL_NAME: 'HOF Tenant Left',
-  LAND_LORD_AGENT_NAME: 'HOF LandLord Agent',
-  LANDLORD_NAME: 'HOF LandLord',
-  COMPANY_NAME: 'Test UK Ltd',
-  ADDRESS_LINE_1: '100',
-  ADDRESS_LINE_2: 'Tenth St',
-  TOWN_OR_CITY: 'HULL',
-  POSTCODE: 'M11 1HH',
-  B_ADDRESS_LINE_1: '89',
-  B_ADDRESS_LINE_2: 'HOF St',
-  B_TOWN_OR_CITY: 'Leeds',
-  B_POSTCODE: 'L22 2LL',
-  C_ADDRESS_LINE_1: '44',
-  C_ADDRESS_LINE_2: 'Test St',
-  C_TOWN_OR_CITY: 'Surrey',
-  C_POSTCODE: 'GU27 1LX',
-  D_ADDRESS_LINE_1: '55',
-  D_ADDRESS_LINE_2: 'Automation St',
-  D_TOWN_OR_CITY: 'Bristol',
-  D_POSTCODE: 'BS11 9AX',
-  TELEPHONE: '01616699548',
-  CONTACT_EMAIL_ADDRESS: process.env.SAS_HOF_EMAIL,
-  LANDLORD_EMAIL: 'Landlord.TestEmail@digital.homeoffice.gov.uk',
-  DOB_1978: '01/01/1978',
-  NATIONALITY: 'Spain',
-  REF_NUMBER: 'ZW9005196',
-  REQUEST_NOTICE: 'Request Notice',
-  CHECK_PERSON_IS_DISQUALIFIED: 'Check person is disqualified',
-  REPORT_DISQUALIFIED_PERSON: 'Report disqualified person',
-  TENANTS_MOVE_IN_DATE: '11/11/2015',
-  DISQUALIFIED_NOTICE_DATE: '10/02/1982',
-  TENANTS_MOVE_OUT_DATE: '18/10/2022',
-  RESPONSE_YES: 'Yes',
-  RESPONSE_NO: 'No',
-  YOUR_ADDRESS: 'Your Address',
-  USE_PROPERTY_ADDRESS: 'Use Property Address',
-  LANDLORD: 'Landlord',
-  AGENT: 'Agent',
-  KEY_DETAILS: 'Key details',
-  LANDLORD_DETAILS: 'Landlord details',
-  NOTICE_REQUESTED_FOR_DETAILS: 'Notice requested for',
-  TENANTS_WHO_HAVE_LEFT: 'Tenants who have left',
-  TENANTS_YOU_ARE_CHECKING: 'Tenants you are checking',
-} as const;
+export class ConstantsLib {
+  static readonly FULL_NAME = 'HOF TEST';
+  static readonly B_FULL_NAME = 'HOF Tenant1';
+  static readonly C_FULL_NAME = 'HOF Tenant2';
+  static readonly D_FULL_NAME = 'HOF Tenant Left';
+  static readonly LANDLORD_AGENT_NAME = 'HOF LandLord Agent';
+  static readonly LANDLORD_NAME = 'HOF LandLord';
+  static readonly COMPANY_NAME = 'Test UK Ltd';
+  static readonly ADDRESS_LINE_1 = '100';
+  static readonly ADDRESS_LINE_2 = 'Tenth St';
+  static readonly TOWN_OR_CITY = 'HULL';
+  static readonly POSTCODE = 'M11 1HH';
+  static readonly B_ADDRESS_LINE_1 = '89';
+  static readonly B_ADDRESS_LINE_2 = 'HOF St';
+  static readonly B_TOWN_OR_CITY = 'Leeds';
+  static readonly B_POSTCODE = 'L22 2LL';
+  static readonly C_ADDRESS_LINE_1 = '44';
+  static readonly C_ADDRESS_LINE_2 = 'Test St';
+  static readonly C_TOWN_OR_CITY = 'Surrey';
+  static readonly C_POSTCODE = 'GU27 1LX';
+  static readonly D_ADDRESS_LINE_1 = '55';
+  static readonly D_ADDRESS_LINE_2 = 'Automation St';
+  static readonly D_TOWN_OR_CITY = 'Bristol';
+  static readonly D_POSTCODE = 'BS11 9AX';
+  static readonly TELEPHONE = '01616699548';
+  static readonly SAS_HOF_EMAIL = requiredEnv('SAS_HOF_EMAIL');
+  static readonly LANDLORD_EMAIL = 'Landlord.TestEmail@test.uk';
+  static readonly DOB_1978 = '01/01/1978';
+  static readonly NATIONALITY = 'Spain';
+  static readonly REF_NUMBER = 'ZW9005196';
+  static readonly REQUEST_NOTICE = 'Request Notice';
+  static readonly CHECK_PERSON_IS_DISQUALIFIED = 'Check person is disqualified';
+  static readonly REPORT_DISQUALIFIED_PERSON = 'Report disqualified person';
+  static readonly TENANTS_MOVE_IN_DATE = '11/11/2015';
+  static readonly DISQUALIFIED_NOTICE_DATE = '10/02/1982';
+  static readonly TENANTS_MOVE_OUT_DATE = '18/10/2022';
+  static readonly RESPONSE_YES = 'Yes';
+  static readonly RESPONSE_NO = 'No';
+  static readonly YOUR_ADDRESS = 'Your Address';
+  static readonly USE_PROPERTY_ADDRESS = 'Use Property Address';
+  static readonly LANDLORD = 'Landlord';
+  static readonly AGENT = 'Agent';
+  static readonly KEY_DETAILS = 'Key details';
+  static readonly LANDLORD_DETAILS = 'Landlord details';
+  static readonly NOTICE_REQUESTED_FOR_DETAILS = 'Notice requested for';
+  static readonly TENANTS_WHO_HAVE_LEFT = 'Tenants who have left';
+  static readonly TENANTS_YOU_ARE_CHECKING = 'Tenants you are checking';
+}
+
+
+function requiredEnv(name: string): string {
+    const value = process.env[name];
+    if (!value) {
+        throw new Error(`${name} is not configured`);
+    }
+    return value;
+}

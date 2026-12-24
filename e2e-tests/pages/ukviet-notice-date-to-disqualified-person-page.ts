@@ -6,12 +6,20 @@ export class ukvietNoticeDateToDisqualifiedPersonPage extends basePage {
     super(page);
   }
 
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: What was the date of issue for the Notice of Letting to a Disqualified Person? – Ending a tenancy due to immigration status – GOV.UK'
+      : 'What was the date of issue for the Notice of Letting to a Disqualified Person? – Ending a tenancy due to immigration status – GOV.UK';
+  }
+
   async answerIssueDateForDisqualifiedPerson(date: string): Promise<void> {
     await this.enterDateForField('nldp-date', date);
     await this.clickContinueButton();
   }
 
   async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle('What was the date of issue for the Notice of Letting to a Disqualified Person? – Ending a tenancy due to immigration status');
+    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

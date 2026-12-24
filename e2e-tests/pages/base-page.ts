@@ -5,24 +5,20 @@ export class basePage {
   readonly continueButton: Locator;
   readonly errorSummaryTitle: Locator;
   readonly errorSummaryList: Locator;
+  readonly submitInput: Locator;
+  readonly confirmSubmissionInput: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.continueButton = page.locator("input[value='Continue']");
     this.errorSummaryTitle = page.locator('#error-summary-title');
     this.errorSummaryList = page.locator('.govuk-error-summary__list');
+    this.submitInput = this.page.locator("input[value='Submit']");
+    this.confirmSubmissionInput = this.page.locator("input[value='Confirm submission']");
   }
 
   async assertPageTitle(title: string): Promise<void> {
-    const actual = await this.page.title();
-    const expected = `${title} – GOV.UK`;
-
-    if (actual.startsWith('Error: ')) {
-      await expect(this.page).toHaveTitle(`Error: ${expected}`);
-      return;
-    }
-
-    await expect(this.page).toHaveTitle(expected);
+    await expect(this.page).toHaveTitle(title);
   }
 
   async click(locator: Locator): Promise<void> {
@@ -31,51 +27,44 @@ export class basePage {
 
   async type(locator: Locator, value: string): Promise<void> {
     await locator.fill(value);
+    await this.page.keyboard.press('Tab');
   }
 
   async clickContinueButton(): Promise<void> {
-    if (await this.continueButton.count()) {
-      await this.continueButton.click();
-      return;
-    }
-
-    await this.page.getByRole('button', { name: 'Continue' }).click();
+    await this.click(this.continueButton);
   }
 
   async clickSubmitOrConfirmSubmissionButton(): Promise<void> {
-    const submitInput = this.page.locator("input[value='Submit']");
-    const confirmSubmissionInput = this.page.locator("input[value='Confirm submission']");
-
-    var count = await submitInput.count();
+    var count = await this.submitInput.count();
     if (count) {
-      await submitInput.click();
+      await this.click(this.submitInput);
       return;
     }
 
-    await confirmSubmissionInput.click();
+    await this.click(this.confirmSubmissionInput);
   }
 
-  async selectRadioByLabel(label: string): Promise<void> {
-    await this.page.getByRole('radio', { name: label, exact: true }).check();
-  }
-
-  async selectCheckboxByLabel(label: string): Promise<void> {
-    await this.page.getByRole('checkbox', { name: label, exact: false }).check();
+  async selectCheckboxOrRadioOptionWithText(optionText: string) {
+    if (!optionText || optionText.trim() === '') {
+      throw new Error('Checkbox or Radio option text value cannot be null or blank.');
+    }
+    await this.page.getByRole('radio', { name: optionText, exact: true })
+    .or(this.page.getByRole('checkbox', { name: optionText, exact: false })).check();
   }
 
   async enterDateForField(fieldKey: string, date: string): Promise<void> {
     const [day, month, year] = date.split('/');
 
-    await this.page.locator(`#${fieldKey}-day`).fill(day);
-    await this.page.locator(`#${fieldKey}-month`).fill(month);
-    await this.page.locator(`#${fieldKey}-year`).fill(year);
+    await this.type(this.page.locator(`#${fieldKey}-day`), day);
+    await this.type(this.page.locator(`#${fieldKey}-month`), month);
+    await this.type(this.page.locator(`#${fieldKey}-year`), year);
   }
 
   async fillAddress(prefix: '' | 'landlord-' | 'agent-', addressLine1: string, addressLine2: string, town: string, postcode: string): Promise<void> {
-    await this.page.locator(`#${prefix}building`).fill(addressLine1);
-    await this.page.locator(`#${prefix}street`).fill(addressLine2);
-    await this.page.locator(`#${prefix}townOrCity`).fill(town);
-    await this.page.locator(`#${prefix}postcode`).fill(postcode);
+    await this.type(this.page.locator(`#${prefix}building`), addressLine1);
+    await this.type(this.page.locator(`#${prefix}street`), addressLine2);
+    await this.type(this.page.locator(`#${prefix}townOrCity`), town);
+    await this.type(this.page.locator(`#${prefix}postcode`), postcode);
   }
 
   async getErrorSummaryHeaderText(): Promise<string> {
@@ -96,7 +85,7 @@ export class basePage {
   async selectCountryFromAutocomplete(fieldId: string, value: string): Promise<void> {
     const input = this.page.locator(`#${fieldId}`);
 
-    await input.fill(value);
+    await this.type(input, value);
     await input.press('ArrowDown');
     await input.press('Enter');
   }

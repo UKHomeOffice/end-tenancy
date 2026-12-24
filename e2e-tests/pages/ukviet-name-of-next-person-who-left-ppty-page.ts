@@ -1,13 +1,24 @@
-import { Page } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 import { basePage } from './base-page';
 
 export class ukvietNameOfNextPersonWhoLeftPptyPage extends basePage {
+  readonly nameField: Locator;
+
   constructor(page: Page) {
     super(page);
+    this.nameField = page.locator('#name');
+  }
+
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: What’s the name of the next person who left the property? – Ending a tenancy due to immigration status – GOV.UK'
+      : 'What’s the name of the next person who left the property? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
   async answerNameOfNextPersonToCheck(fullName: string): Promise<void> {
-    await this.page.locator('#name').fill(fullName);
+    await this.type(this.nameField, fullName);
     await this.clickContinueButton();
   }
 
@@ -16,6 +27,6 @@ export class ukvietNameOfNextPersonWhoLeftPptyPage extends basePage {
   }
 
   async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle('What’s the name of the next person who left the property? – Ending a tenancy due to immigration status');
+    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }
