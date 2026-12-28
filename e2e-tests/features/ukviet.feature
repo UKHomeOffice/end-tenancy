@@ -9,7 +9,6 @@ Feature: UKVIET - UkVI Ending of Tenancy
     Then I am navigated to "<Page name>" page
     And I am able to navigate back to home page for "<Journey Description>"
     Then I am navigated to "What do you want to do?" page
-
     Examples:
       | Journey Description                                                                                                  | Page name                                                                           |
       | T1: Request a Notice of Letting to a Disqualified Person from the Home Office - Multiple tenants - Landlord          | Your request has been sent                                                          |
@@ -26,7 +25,6 @@ Feature: UKVIET - UkVI Ending of Tenancy
     Then I am navigated to "<Page name>" page
     And I am able to navigate back to home page for "<Journey Description>"
     Then I am navigated to "What do you want to do?" page
-
     Examples:
       | Journey Description                                                                                                              | Page name                                                                           |
       | T6: Check if a person living in your property is still disqualified from renting - Multiple tenants - Agent                      | Your request to check if a person is still disqualified from renting has been sent. |
