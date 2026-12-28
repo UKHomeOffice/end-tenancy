@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class ukvietOtherDisqualifiedTenantsPage extends basePage {
+export class ukvietAreThereOtherTenantsAtTheSamePropertyWhoYouThinkMayAlsoBeDisqualifiedFromRentingPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
@@ -19,11 +19,9 @@ export class ukvietOtherDisqualifiedTenantsPage extends basePage {
   }
 
   async answerYesOrNo(answer: 'Yes' | 'No'): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.selectCheckboxOrRadioOptionWithText(answer);
     await this.clickContinueButton();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

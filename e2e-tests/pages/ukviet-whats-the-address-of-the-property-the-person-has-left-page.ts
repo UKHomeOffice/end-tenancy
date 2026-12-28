@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
-import { ukvietWhatIsTheAddressOfRentalPptyPage } from './ukviet-what-is-the-address-of-rental-ppty-page';
+import { ukvietWhatsTheAddressOfTheRentalPropertyPage } from './ukviet-whats-the-address-of-the-rental-property-page';
 
-export class ukvietAddressOfPptyPersonHasLeftPage extends ukvietWhatIsTheAddressOfRentalPptyPage {
+export class ukvietWhatsTheAddressOfThePropertyThePersonHasLeftPage extends ukvietWhatsTheAddressOfTheRentalPropertyPage {
   constructor(page: Page) {
     super(page);
   }

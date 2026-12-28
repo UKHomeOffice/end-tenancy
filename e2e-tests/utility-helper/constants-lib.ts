@@ -28,9 +28,9 @@ export class ConstantsLib {
   static readonly DOB_1978 = '01/01/1978';
   static readonly NATIONALITY = 'Spain';
   static readonly REF_NUMBER = 'ZW9005196';
-  static readonly REQUEST_NOTICE = 'Request Notice';
-  static readonly CHECK_PERSON_IS_DISQUALIFIED = 'Check person is disqualified';
-  static readonly REPORT_DISQUALIFIED_PERSON = 'Report disqualified person';
+  static readonly REQUEST_NOTICE = 'Request a Notice of Letting to a Disqualified Person from the Home Office';
+  static readonly CHECK_PERSON_IS_DISQUALIFIED = 'Check if a person living in your property is still disqualified from renting';
+  static readonly REPORT_DISQUALIFIED_PERSON = 'Report that a disqualified person has left your property';
   static readonly TENANTS_MOVE_IN_DATE = '11/11/2015';
   static readonly DISQUALIFIED_NOTICE_DATE = '10/02/1982';
   static readonly TENANTS_MOVE_OUT_DATE = '18/10/2022';

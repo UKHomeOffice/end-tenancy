@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class ukvietWhenDidTenancyStartPage extends basePage {
+export class ukvietWhenDidTheTenancyStartPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
@@ -17,9 +17,5 @@ export class ukvietWhenDidTenancyStartPage extends basePage {
   async answerWhenDidTenancyStart(date: string): Promise<void> {
     await this.enterDateForField('tenancy-start', date);
     await this.clickContinueButton();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

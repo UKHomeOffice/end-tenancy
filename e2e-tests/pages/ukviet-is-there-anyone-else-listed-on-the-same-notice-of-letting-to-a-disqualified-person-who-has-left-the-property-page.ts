@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class ukvietAnyoneElseDisqualifiedWhoHasLeftPage extends basePage {
+export class ukvietIsThereAnyoneElseListedOnTheSameNoticeOfLettingToADisqualifiedPersonWhoHasLeftThePropertyPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
@@ -18,12 +18,9 @@ export class ukvietAnyoneElseDisqualifiedWhoHasLeftPage extends basePage {
     return this.page.getByRole('heading', { level: 2, name: tenantStatus }).isVisible();
   }
 
-  async answerYesOrNo(answer: 'Yes' | 'No'): Promise<void> {
+  async answerYesOrNo(answer: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectCheckboxOrRadioOptionWithText(answer);
     await this.clickContinueButton();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

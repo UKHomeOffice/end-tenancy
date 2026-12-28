@@ -43,11 +43,15 @@ export class ukvietCheckYourAnswersPage extends basePage {
   }
 
   async answerConfirmReportSubmission(): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.declarationCheckbox.check();
     await this.clickSubmitOrConfirmSubmissionButton();
   }
 
   async answerContinueToDeclaration(): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+    
     if (await this.continueToDeclarationInput.count()) {
       await this.continueToDeclarationInput.click();
       return;
@@ -73,15 +77,15 @@ export class ukvietCheckYourAnswersPage extends basePage {
   async assertSectionsForJourney(journey: string): Promise<void> {
     const required: string[] = [c.KEY_DETAILS, c.LANDLORD_DETAILS];
 
-    if (journey === c.REQUEST_NOTICE) {
+    if (journey.includes(c.REQUEST_NOTICE)) {
       required.splice(1, 0, c.NOTICE_REQUESTED_FOR_DETAILS);
     }
 
-    if (journey === c.CHECK_PERSON_IS_DISQUALIFIED) {
+    if (journey.includes(c.CHECK_PERSON_IS_DISQUALIFIED)) {
       required.push(c.TENANTS_YOU_ARE_CHECKING);
     }
 
-    if (journey === c.REPORT_DISQUALIFIED_PERSON) {
+    if (journey.includes(c.REPORT_DISQUALIFIED_PERSON)) {
       required.push(c.TENANTS_WHO_HAVE_LEFT);
     }
 
@@ -91,9 +95,5 @@ export class ukvietCheckYourAnswersPage extends basePage {
         throw new Error(`Section mismatch. Expected "${section}" but found "${actual}"`);
       }
     }
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class ukvietNoticeDateToDisqualifiedPersonPage extends basePage {
+export class ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage extends basePage {
   constructor(page: Page) {
     super(page);
   }
@@ -17,9 +17,5 @@ export class ukvietNoticeDateToDisqualifiedPersonPage extends basePage {
   async answerIssueDateForDisqualifiedPerson(date: string): Promise<void> {
     await this.enterDateForField('nldp-date', date);
     await this.clickContinueButton();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

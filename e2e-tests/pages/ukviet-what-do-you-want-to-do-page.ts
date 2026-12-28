@@ -1,7 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class ukvietHomePageWhatDoYouWantToDoPage extends basePage {
+export class ukvietWhatDoYouWantToDoPage extends basePage {
   readonly acceptButton: Locator;
   readonly hideButton: Locator;
 
@@ -32,14 +32,11 @@ export class ukvietHomePageWhatDoYouWantToDoPage extends basePage {
     if (await this.hideButton.isVisible().catch(() => false)) {
       await this.hideButton.click();
     }
+		await this.assertPageTitle(await this.expectedPageTitle());
   }
 
   async selectAJourney(journey: string): Promise<void> {
     await this.selectCheckboxOrRadioOptionWithText(journey);
     await this.clickContinueButton();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

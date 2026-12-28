@@ -2,6 +2,7 @@ import { expect, Locator, Page } from '@playwright/test';
 
 export class basePage {
   readonly page: Page;
+  readonly headerText: Locator;
   readonly continueButton: Locator;
   readonly errorSummaryTitle: Locator;
   readonly errorSummaryList: Locator;
@@ -10,6 +11,7 @@ export class basePage {
 
   constructor(page: Page) {
     this.page = page;
+    this.headerText = page.locator('h1');
     this.continueButton = page.locator("input[value='Continue']");
     this.errorSummaryTitle = page.locator('#error-summary-title');
     this.errorSummaryList = page.locator('.govuk-error-summary__list');
@@ -49,7 +51,7 @@ export class basePage {
       throw new Error('Checkbox or Radio option text value cannot be null or blank.');
     }
     await this.page.getByRole('radio', { name: optionText, exact: true })
-    .or(this.page.getByRole('checkbox', { name: optionText, exact: false })).check();
+      .or(this.page.getByRole('checkbox', { name: optionText, exact: false })).check();
   }
 
   async enterDateForField(fieldKey: string, date: string): Promise<void> {

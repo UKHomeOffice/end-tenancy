@@ -1,7 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class ukvietNameOfNextPersonWhoLeftPptyPage extends basePage {
+export class ukvietWhatsTheFullNameOfTheNextPersonThatYoudLikeToCheckPage extends basePage {
   readonly nameField: Locator;
 
   constructor(page: Page) {
@@ -13,8 +13,8 @@ export class ukvietNameOfNextPersonWhoLeftPptyPage extends basePage {
     const title = await this.page.title();
 
     return title.startsWith('Error')
-      ? 'Error: What’s the name of the next person who left the property? – Ending a tenancy due to immigration status – GOV.UK'
-      : 'What’s the name of the next person who left the property? – Ending a tenancy due to immigration status – GOV.UK';
+      ? 'Error: What’s the full name of the next person that you’d like to check? – Ending a tenancy due to immigration status – GOV.UK'
+      : 'What’s the full name of the next person that you’d like to check? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
   async answerNameOfNextPersonToCheck(fullName: string): Promise<void> {
@@ -24,9 +24,5 @@ export class ukvietNameOfNextPersonWhoLeftPptyPage extends basePage {
 
   async isTenantDetailAdded(tenantStatus: string): Promise<boolean> {
     return this.page.getByRole('heading', { level: 2, name: tenantStatus }).isVisible();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

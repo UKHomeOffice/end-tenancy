@@ -15,11 +15,9 @@ export class ukvietAgentsContactAddressPage extends basePage {
   }
 
   async answerAgentContactAddress(addressLine1: string, addressLine2: string, town: string, postcode: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.fillAddress('agent-', addressLine1, addressLine2, town, postcode);
     await this.clickContinueButton();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

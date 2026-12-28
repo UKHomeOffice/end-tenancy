@@ -1,11 +1,14 @@
-import { Page } from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class ukvietProvideMoreInfoOnTenantPage extends basePage {
+export class ukvietCanYouProvideMoreInformationOnPersonPage extends basePage {
+  readonly nationalityInput: Locator;
+
   private personName = '';
 
   constructor(page: Page) {
     super(page);
+    this.nationalityInput = page.locator('#nationality');
   }
 
   async expectedPageTitle(): Promise<string> {
@@ -20,15 +23,13 @@ export class ukvietProvideMoreInfoOnTenantPage extends basePage {
     this.personName = name;
   }
 
-  async answerProvideRentalInfo(dob: string, country: string): Promise<void> {
+  async answerProvideRentalInfo(dob: string, nationality: string): Promise<void> {
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.selectCheckboxOrRadioOptionWithText('Date of birth');
     await this.enterDateForField('date-of-birth', dob);
     await this.selectCheckboxOrRadioOptionWithText('Nationality');
-    await this.selectCountryFromAutocomplete('nationality', country);
+    await this.type(this.nationalityInput, nationality);
     await this.clickContinueButton();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

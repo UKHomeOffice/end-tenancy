@@ -18,8 +18,4 @@ export class ukvietWhoAreYouPage extends basePage {
     await this.selectCheckboxOrRadioOptionWithText(answer);
     await this.clickContinueButton();
   }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
-  }
 }

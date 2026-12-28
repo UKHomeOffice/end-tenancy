@@ -36,19 +36,9 @@ export class ukvietDeclarationPage extends basePage {
   }
 
   async submitForm(): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.clickSubmitOrConfirmSubmissionButton();
-  }
-
-  async checkRequestSentTextIsDisplayed(): Promise<boolean> {
-    return this.requestSentHeading.isVisible();
-  }
-
-  async checkPersonDisRequestSentIsDisplayed(): Promise<boolean> {
-    return this.checkPersonRequestSentHeading.isVisible();
-  }
-
-  async checkReportPersonDisRequestSentIsDisplayed(): Promise<boolean> {
-    return this.reportPersonRequestSentHeading.isVisible();
   }
 
   async requestNoticeNavigateToHomePage(): Promise<void> {
@@ -61,9 +51,5 @@ export class ukvietDeclarationPage extends basePage {
 
   async reportSomeoneElseNavigateToHomePage(): Promise<void> {
     await this.reportSomeoneElseLink.click();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }

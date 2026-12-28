@@ -1,7 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class ukvietWhatIsTheLandlordNamePage extends basePage {
+export class ukvietWhatsTheLandlordsNamePage extends basePage {
   readonly landlordNameField: Locator;
 
   constructor(page: Page) {
@@ -20,9 +20,5 @@ export class ukvietWhatIsTheLandlordNamePage extends basePage {
   async answerEnterNameOfLandlord(name: string): Promise<void> {
     await this.type(this.landlordNameField, name);
     await this.clickContinueButton();
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle(await this.expectedPageTitle());
   }
 }
