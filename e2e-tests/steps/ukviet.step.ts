@@ -13,7 +13,7 @@ Given('I visit the Ukviet ending of tenancy page', async ({ pages }) => {
 When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pages }, journeyDescription: string) => {
   switch (journeyDescription) {
     case 'T1: Request a Notice of Letting to a Disqualified Person from the Home Office - Multiple tenants - Landlord':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.REQUEST_NOTICE);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.REQUEST_NOTICE);
       await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       await pages.ukvietWhenDidTheTenancyStartPage.answerWhenDidTenancyStart('11/11/2014');
       await pages.ukvietWhatsTheNameOfThePersonYouThinkIsDisqualifiedFromRentingPage.answerEnterNameOfPersonDisqualified(c.FULL_NAME);
@@ -30,7 +30,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsYourAddressPage.answerEnterYourAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       break;
     case 'T2: Request a Notice of Letting to a Disqualified Person from the Home Office - Single tenant - Agent':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.REQUEST_NOTICE);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.REQUEST_NOTICE);
       await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       await pages.ukvietWhenDidTheTenancyStartPage.answerWhenDidTenancyStart('12/11/2014');
       await pages.ukvietWhatsTheNameOfThePersonYouThinkIsDisqualifiedFromRentingPage.answerEnterNameOfPersonDisqualified(c.FULL_NAME);
@@ -45,7 +45,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsTheLandlordsAddressPage.answerLandlordAddress(c.C_ADDRESS_LINE_1, c.C_ADDRESS_LINE_2, c.C_TOWN_OR_CITY, c.C_POSTCODE);
       break;
     case 'T3: Request a Notice of Letting to a Disqualified Person from the Home Office - Single tenant - Landlord':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.REQUEST_NOTICE);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.REQUEST_NOTICE);
       await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       await pages.ukvietWhenDidTheTenancyStartPage.answerWhenDidTenancyStart('13/11/2014');
       await pages.ukvietWhatsTheNameOfThePersonYouThinkIsDisqualifiedFromRentingPage.answerEnterNameOfPersonDisqualified(c.FULL_NAME);
@@ -64,7 +64,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsTheLandlordsAddressPage.answerUseRentalPptyAddressProvided();
       break;
     case 'T4: Check if a person living in your property is still disqualified from renting - Multiple tenants - Checking Agent':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('07/04/2014');
       await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       await pages.ukvietWhatsTheFullNameOfThePersonThatYoudLikeToCheckPage.answerNameOfPersonToCheck(c.B_FULL_NAME);
@@ -75,7 +75,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsYourAddressPage.answerUsePptyAddressProvided();
       break;
     case 'T5: Check if a person living in your property is still disqualified from renting - Multiple tenants - Agent':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('04/04/2014');
       await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       await pages.ukvietWhatsTheFullNameOfThePersonThatYoudLikeToCheckPage.answerNameOfPersonToCheck(c.B_FULL_NAME);
@@ -89,7 +89,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsYourAddressPage.answerEnterYourAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       break;
     case 'T6: Check if a person living in your property is still disqualified from renting - Multiple tenants - Agent':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('05/04/2014');
       await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       await pages.ukvietWhatsTheFullNameOfThePersonThatYoudLikeToCheckPage.answerNameOfPersonToCheck(c.B_FULL_NAME);
@@ -102,7 +102,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsTheLandlordsAddressPage.answerLandlordAddress(c.C_ADDRESS_LINE_1, c.C_ADDRESS_LINE_2, c.C_TOWN_OR_CITY, c.C_POSTCODE);
       break;
     case 'T7: Check if a person living in your property is still disqualified from renting - Multiple tenants - Checking Landlord':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('06/04/2014');
       await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       await pages.ukvietWhatsTheFullNameOfThePersonThatYoudLikeToCheckPage.answerNameOfPersonToCheck(c.B_FULL_NAME);
@@ -118,7 +118,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsTheLandlordsAddressPage.answerUseRentalPptyAddressProvided();
       break;
     case 'T8: Check if a person living in your property is still disqualified from renting - Single tenant - Checking Agent':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.CHECK_PERSON_IS_DISQUALIFIED);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('07/04/2014');
       await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       await pages.ukvietWhatsTheFullNameOfThePersonThatYoudLikeToCheckPage.answerNameOfPersonToCheck(c.B_FULL_NAME);
@@ -129,7 +129,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsYourAddressPage.answerUsePptyAddressProvided();
       break;
     case 'T9: Report that a disqualified person has left your property - Left property - Multiple tenants - Agent (additional report case)':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.REPORT_DISQUALIFIED_PERSON);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.REPORT_DISQUALIFIED_PERSON);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('04/04/2014');
       await pages.ukvietWhatsTheAddressOfThePropertyThePersonHasLeftPage.answerRenteralAddress(c.D_ADDRESS_LINE_1, c.D_ADDRESS_LINE_2, c.D_TOWN_OR_CITY, c.D_POSTCODE);
       await pages.ukvietWhatsTheNameOfThePersonWhoLeftThePropertyPage.answerEnterNameOfPersonWhoLeft(c.D_FULL_NAME);
@@ -147,7 +147,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsYourAddressPage.answerEnterYourAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.POSTCODE);
       break;
     case 'T10: Report that a disqualified person has left your property - Left property - Single tenant - Landlord':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.REPORT_DISQUALIFIED_PERSON);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.REPORT_DISQUALIFIED_PERSON);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('05/04/2014');
       await pages.ukvietWhatsTheAddressOfThePropertyThePersonHasLeftPage.answerRenteralAddress(c.D_ADDRESS_LINE_1, c.D_ADDRESS_LINE_2, c.D_TOWN_OR_CITY, c.D_POSTCODE);
       await pages.ukvietWhatsTheNameOfThePersonWhoLeftThePropertyPage.answerEnterNameOfPersonWhoLeft(c.D_FULL_NAME);
@@ -162,7 +162,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsTheLandlordsAddressPage.answerLandlordAddress(c.C_ADDRESS_LINE_1, c.C_ADDRESS_LINE_2, c.C_TOWN_OR_CITY, c.C_POSTCODE);
       break;
     case 'T11: Report that a disqualified person has left your property - Left property - Multiple tenants - Landlord':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.REPORT_DISQUALIFIED_PERSON);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.REPORT_DISQUALIFIED_PERSON);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('06/04/2014');
       await pages.ukvietWhatsTheAddressOfThePropertyThePersonHasLeftPage.answerRenteralAddress(c.D_ADDRESS_LINE_1, c.D_ADDRESS_LINE_2, c.D_TOWN_OR_CITY, c.D_POSTCODE);
       await pages.ukvietWhatsTheNameOfThePersonWhoLeftThePropertyPage.answerEnterNameOfPersonWhoLeft(c.D_FULL_NAME);
@@ -182,7 +182,7 @@ When('I fill out my answers for the Ukviet questionnaire {string}', async ({ pag
       await pages.ukvietWhatsTheLandlordsAddressPage.answerUseRentalPptyAddressProvided();
       break;
     case 'T12: Report that a disqualified person has left your property - Left property - Single tenant - Agent':
-      await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.REPORT_DISQUALIFIED_PERSON);
+      await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.REPORT_DISQUALIFIED_PERSON);
       await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson('07/04/2014');
       await pages.ukvietWhatsTheAddressOfThePropertyThePersonHasLeftPage.answerRenteralAddress(c.D_ADDRESS_LINE_1, c.D_ADDRESS_LINE_2, c.D_TOWN_OR_CITY, c.D_POSTCODE);
       await pages.ukvietWhatsTheNameOfThePersonWhoLeftThePropertyPage.answerEnterNameOfPersonWhoLeft(c.D_FULL_NAME);
@@ -265,7 +265,7 @@ Then('I see {string} error header message displayed for ukvi', async ({ pages },
 });
 
 When('I select a Ukviet journey to start my application and click continue', async ({ pages }) => {
-  await pages.ukvietWhatDoYouWantToDoPage.selectAJourney(c.REQUEST_NOTICE);
+  await pages.ukvietWhatDoYouWantToDoPage.selectJourney(c.REQUEST_NOTICE);
 });
 
 When('I enter address details and click continue', async ({ pages }) => {

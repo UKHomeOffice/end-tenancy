@@ -8,7 +8,7 @@ Feature: UKVIET accessibility
     When I choose the UKVIET option "Request a Notice of Letting to a Disqualified Person from the Home Office"
 # What’s the address of the rental property?
     Then the "What’s the address of the rental property?" UKVIET page should have no accessibility violations
-    When I enter address details and click continue
+    When I enter UKVIET property address "100", "Tenth St", "HULL", "M11 1HH"
 # When did the tenancy start?
     Then the "When did the tenancy start?" UKVIET page should have no accessibility violations
     When I enter tenancy start date "11/11/2014" and click continue
@@ -17,7 +17,7 @@ Feature: UKVIET accessibility
     When I enter UKVIET "request" person name "Alex Test"
 # Can you provide more information on Alex Test?
     Then the "Can you provide more information on Alex Test?" UKVIET page should have no accessibility violations
-    When I provide UKVIET information for "Alex Test"
+    When I provide UKVIET information for "Alex Test" with date of birth "01/01/1978" and nationality "Spain"
 # Are there other tenants at the same property who you think may also be disqualified from renting?
     Then the "Are there other tenants at the same property who you think may also be disqualified from renting?" UKVIET page should have no accessibility violations
     When I select "Yes" to other tenants disqualified from renting the property and click continue
@@ -26,7 +26,7 @@ Feature: UKVIET accessibility
     When I enter UKVIET "next request" person name "Sam Test"
 # Can you provide more information on Sam Test?
     Then the "Can you provide more information on Sam Test?" UKVIET page should have no accessibility violations
-    When I provide UKVIET information for "Sam Test"
+    When I provide UKVIET information for "Sam Test" with date of birth "01/01/1978" and nationality "Spain"
 # Are there other tenants at the same property who you think may also be disqualified from renting?
     Then the "Are there other tenants at the same property who you think may also be disqualified from renting?" UKVIET page should have no accessibility violations
     When I select "No" to other tenants disqualified from renting the property and click continue
@@ -35,16 +35,16 @@ Feature: UKVIET accessibility
     When I select who you are "Agent" and click continue
 # Agent details
     Then the "Agent details" UKVIET page should have no accessibility violations
-    When I complete UKVIET agent details
+    When I complete UKVIET agent details with name "HOF LandLord Agent", company "Test UK Ltd", email "SAS HOF EMAIL" and phone "01616699548"
 # Agent’s contact address
     Then the "Agent’s contact address" UKVIET page should have no accessibility violations
-    When I complete the UKVIET agent address
+    When I complete the UKVIET agent address with "89", "HOF St", "Leeds", "L22 2LL"
 # What’s the landlord’s name?
     Then the "What’s the landlord’s name?" UKVIET page should have no accessibility violations
-    When I enter the UKVIET landlord name
+    When I enter the UKVIET landlord name "HOF LandLord"
 # What’s the landlord's address?
     Then the "What’s the landlord's address?" UKVIET page should have no accessibility violations
-    When I complete the UKVIET landlord address
+    When I complete the UKVIET landlord address with "44", "Test St", "Surrey", "GU27 1LX"
 # Check your answers
     Then the "Check your answers" UKVIET page should have no accessibility violations
     When I continue to the UKVIET declaration
@@ -67,7 +67,7 @@ Feature: UKVIET accessibility
     When I enter the UKVIET notice issue date "07/04/2014"
 # What’s the address of the rental property?
     Then the "What’s the address of the rental property?" UKVIET page should have no accessibility violations
-    When I enter address details and click continue
+    When I enter UKVIET property address "100", "Tenth St", "HULL", "M11 1HH"
 # What’s the full name of the person that you’d like to check?
     Then the "What’s the full name of the person that you’d like to check?" UKVIET page should have no accessibility violations
     When I enter UKVIET "check" person name "Alex Test"
@@ -85,10 +85,10 @@ Feature: UKVIET accessibility
     When I select who you are "Landlord" and click continue
 # Landlord details
     Then the "Landlord details" UKVIET page should have no accessibility violations
-    When I enter landlord address details and click continue
+    When I complete UKVIET landlord details with name "HOF LandLord", company "Test UK Ltd", email "SAS HOF EMAIL" and phone "01616699548"
 # What’s your address?
     Then the "What’s your address?" UKVIET page should have no accessibility violations
-    When I answer What's your address and click continue
+    When I use the rental property address for my UKVIET address
 # Check your answers
     Then the "Check your answers" UKVIET page should have no accessibility violations
     When I submit the UKVIET check or report using the mock service
@@ -108,7 +108,7 @@ Feature: UKVIET accessibility
     When I enter the UKVIET notice issue date "07/04/2014"
 # What’s the address of the property the person has left?
     Then the "What’s the address of the property the person has left?" UKVIET page should have no accessibility violations
-    When I enter address details and click continue
+    When I enter UKVIET property address "100", "Tenth St", "HULL", "M11 1HH"
 # What’s the name of the person who left the property?
     Then the "What’s the name of the person who left the property?" UKVIET page should have no accessibility violations
     When I enter UKVIET "report" person name "Alex Test"
@@ -132,10 +132,10 @@ Feature: UKVIET accessibility
     When I select who you are "Landlord" and click continue
 # Landlord details
     Then the "Landlord details" UKVIET page should have no accessibility violations
-    When I enter landlord address details and click continue
+    When I complete UKVIET landlord details with name "HOF LandLord", company "Test UK Ltd", email "SAS HOF EMAIL" and phone "01616699548"
 # What’s your address?
     Then the "What’s your address?" UKVIET page should have no accessibility violations
-    When I answer What's your address and click continue
+    When I use the rental property address for my UKVIET address
 # Check your answers
     Then the "Check your answers" UKVIET page should have no accessibility violations
     When I submit the UKVIET check or report using the mock service

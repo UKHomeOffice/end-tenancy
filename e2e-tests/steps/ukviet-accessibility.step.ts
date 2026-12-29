@@ -6,7 +6,7 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 const { When, Then } = createBdd(test);
 
 Then('the {string} UKVIET page should have no accessibility violations', async ({ pages }, heading: string) => {
-  await expect(pages.basePage.page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  await expect(pages.basePage.headerText).toHaveText(heading);
   await pages.basePage.assertAccessibility();
 });
 
@@ -17,6 +17,10 @@ When('I choose the UKVIET option {string}', async ({ pages }, option: string) =>
 
 When('I enter the UKVIET notice issue date {string}', async ({ pages }, date: string) => {
   await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson(date);
+});
+
+When('I enter UKVIET property address {string}, {string}, {string}, {string}', async ({ pages }, building: string, street: string, town: string, postcode: string) => {
+  await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(building, street, town, postcode);
 });
 
 When('I enter UKVIET {string} person name {string}', async ({ pages }, kind: string, name: string) => {
@@ -44,29 +48,39 @@ When('I enter UKVIET {string} person name {string}', async ({ pages }, kind: str
   }
 });
 
-When('I provide UKVIET information for {string}', async ({ pages }, name: string) => {
+When('I provide UKVIET information for {string} with date of birth {string} and nationality {string}', async ({ pages }, name: string, dateOfBirth: string, nationality: string) => {
   pages.ukvietCanYouProvideMoreInformationOnPersonPage.personDisqualified(name);
-  await pages.ukvietCanYouProvideMoreInformationOnPersonPage.answerProvideRentalInfo(c.DOB_1978, c.NATIONALITY);
+  await pages.ukvietCanYouProvideMoreInformationOnPersonPage.answerProvideRentalInfo(dateOfBirth, nationality);
 });
 
 When('I enter the UKVIET departure date {string}', async ({ pages }, date: string) => {
   await pages.ukvietWhenDidPersonLeavePage.answerWhenDidThePersonLeave(date);
 });
 
-When('I complete UKVIET agent details', async ({ pages }) => {
-  await pages.ukvietAgentDetailsPage.answerAgentDetails(c.LANDLORD_AGENT_NAME, c.COMPANY_NAME, c.SAS_HOF_EMAIL, c.TELEPHONE);
+When('I complete UKVIET agent details with name {string}, company {string}, email {string} and phone {string}', async ({ pages }, name: string, company: string, email: string, phone: string) => {
+  email = c.SAS_HOF_EMAIL;
+  await pages.ukvietAgentDetailsPage.answerAgentDetails(name, company, email, phone);
 });
 
-When('I complete the UKVIET agent address', async ({ pages }) => {
-  await pages.ukvietAgentsContactAddressPage.answerAgentContactAddress(c.B_ADDRESS_LINE_1, c.B_ADDRESS_LINE_2, c.B_TOWN_OR_CITY, c.B_POSTCODE);
+When('I complete the UKVIET agent address with {string}, {string}, {string}, {string}', async ({ pages }, building: string, street: string, town: string, postcode: string) => {
+  await pages.ukvietAgentsContactAddressPage.answerAgentContactAddress(building, street, town, postcode);
 });
 
-When('I enter the UKVIET landlord name', async ({ pages }) => {
-  await pages.ukvietWhatsTheLandlordsNamePage.answerEnterNameOfLandlord(c.LANDLORD_NAME);
+When('I enter the UKVIET landlord name {string}', async ({ pages }, name: string) => {
+  await pages.ukvietWhatsTheLandlordsNamePage.answerEnterNameOfLandlord(name);
 });
 
-When('I complete the UKVIET landlord address', async ({ pages }) => {
-  await pages.ukvietWhatsTheLandlordsAddressPage.answerLandlordAddress(c.C_ADDRESS_LINE_1, c.C_ADDRESS_LINE_2, c.C_TOWN_OR_CITY, c.C_POSTCODE);
+When('I complete the UKVIET landlord address with {string}, {string}, {string}, {string}', async ({ pages }, building: string, street: string, town: string, postcode: string) => {
+  await pages.ukvietWhatsTheLandlordsAddressPage.answerLandlordAddress(building, street, town, postcode);
+});
+
+When('I complete UKVIET landlord details with name {string}, company {string}, email {string} and phone {string}', async ({ pages }, name: string, company: string, email: string, phone: string) => {
+  email = c.SAS_HOF_EMAIL;
+  await pages.ukvietLandlordDetailsPage.answerLandlordDetails(name, company, email, phone);
+});
+
+When('I use the rental property address for my UKVIET address', async ({ pages }) => {
+  await pages.ukvietWhatsYourAddressPage.answerUsePptyAddressProvided();
 });
 
 When('I continue to the UKVIET declaration', async ({ pages }) => {
