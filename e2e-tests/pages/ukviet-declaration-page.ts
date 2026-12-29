@@ -12,18 +12,10 @@ export class ukvietDeclarationPage extends basePage {
   constructor(page: Page) {
     super(page);
     this.requestSentHeading = page.getByRole('heading', { level: 1, name: 'Your request has been sent' });
-    this.checkPersonRequestSentHeading = page.getByRole('heading', {
-      level: 1,
-      name: 'Your request to check if a person is still disqualified from renting has been sent.',
-    });
-    this.reportPersonRequestSentHeading = page.getByRole('heading', {
-      level: 1,
-      name: 'Thank you for letting us know that a disqualified person has left your property.',
-    });
+    this.checkPersonRequestSentHeading = page.getByRole('heading', { level: 1, name: 'Your request to check if a person is still disqualified from renting has been sent.', });
+    this.reportPersonRequestSentHeading = page.getByRole('heading', { level: 1, name: 'Thank you for letting us know that a disqualified person has left your property.', });
     this.requestAnotherNoticeLink = page.getByRole('link', { name: 'Request another Notice of Letting to a Disqualified Person' });
-    this.checkDifferentNoticeLink = page.getByRole('link', {
-      name: 'Check if someone named on a different Notice of Letting to a Disqualified Person',
-    });
+    this.checkDifferentNoticeLink = page.getByRole('link', { name: 'Check if someone named on a different Notice of Letting to a Disqualified Person', });
     this.reportSomeoneElseLink = page.getByRole('link', { name: 'Report that someone else' });
   }
 
@@ -36,20 +28,20 @@ export class ukvietDeclarationPage extends basePage {
   }
 
   async submitForm(): Promise<void> {
-		await this.assertPageTitle(await this.expectedPageTitle());
+    await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.clickSubmitOrConfirmSubmissionButton();
   }
 
-  async requestNoticeNavigateToHomePage(): Promise<void> {
-    await this.requestAnotherNoticeLink.click();
+  async clickRequestAnotherNoticeLink(): Promise<void> {
+    await this.click(this.requestAnotherNoticeLink);
   }
 
-  async checkDisqPersonNavigateToHomePage(): Promise<void> {
-    await this.checkDifferentNoticeLink.click();
+  async clickCheckDifferentNoticeLink(): Promise<void> {
+    await this.click(this.checkDifferentNoticeLink);
   }
 
-  async reportSomeoneElseNavigateToHomePage(): Promise<void> {
-    await this.reportSomeoneElseLink.click();
+  async clickReportSomeoneElseLink(): Promise<void> {
+    await this.click(this.reportSomeoneElseLink);
   }
 }

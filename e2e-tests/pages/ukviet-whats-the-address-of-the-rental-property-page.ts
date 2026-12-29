@@ -14,7 +14,7 @@ export class ukvietWhatsTheAddressOfTheRentalPropertyPage extends basePage {
       : 'What’s the address of the rental property? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async completeWhatsTheAddressOfTheRentalPropertyPage(addressLine1: string, addressLine2: string, town: string, postcode: string): Promise<void> {
+  async completeRentalPropertyAddressPage(addressLine1: string, addressLine2: string, town: string, postcode: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.fillAddress('', addressLine1, addressLine2, town, postcode);

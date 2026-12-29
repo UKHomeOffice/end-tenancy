@@ -17,14 +17,14 @@ export class ukvietWhatsYourAddressPage extends basePage {
       : 'What’s your address? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async completeWhatsYourAddressPage(addressLine1: string, addressLine2: string, town: string, postcode: string): Promise<void> {
+  async completeYourAddressPage(addressLine1: string, addressLine2: string, town: string, postcode: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.fillAddress('landlord-', addressLine1, addressLine2, town, postcode);
     await this.clickContinueButton();
   }
 
-  async completeWhatsYourAddressPageUsingPropertyAddressProvided(): Promise<void> {
+  async completeYourAddressFromPropertyPage(): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.usePreviousAddressCheckbox.check();

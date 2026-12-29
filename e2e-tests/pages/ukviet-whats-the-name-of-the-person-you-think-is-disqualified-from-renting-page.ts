@@ -17,7 +17,7 @@ export class ukvietWhatsTheNameOfThePersonYouThinkIsDisqualifiedFromRentingPage 
       : 'What’s the name of the person you think is disqualified from renting? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async completeWhatsTheNameOfThePersonYouThinkIsDisqualifiedFromRentingPage(fullName: string): Promise<void> {
+  async completeDisqualifiedPersonNamePage(fullName: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.type(this.nameField, fullName);

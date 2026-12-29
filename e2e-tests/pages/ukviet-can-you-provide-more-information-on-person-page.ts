@@ -23,7 +23,7 @@ export class ukvietCanYouProvideMoreInformationOnPersonPage extends basePage {
     this.personName = name;
   }
 
-  async completeCanYouProvideMoreInformationOnPersonPage(dob: string, nationality: string): Promise<void> {
+  async completePersonDetailsPage(dob: string, nationality: string): Promise<void> {
     await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.selectCheckboxOrRadioOptionWithText('Date of birth');

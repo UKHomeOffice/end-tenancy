@@ -20,7 +20,7 @@ export class ukvietWhenDidPersonLeavePage extends basePage {
     this.person = person;
   }
 
-  async completeWhenDidPersonLeavePage(date: string): Promise<void> {
+  async completeDepartureDatePage(date: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.enterDateForField('date-left', date);

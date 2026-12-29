@@ -17,7 +17,7 @@ export class ukvietWhatsTheFullNameOfTheNextPersonThatYoudLikeToCheckPage extend
       : 'What’s the full name of the next person that you’d like to check? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async completeWhatsTheFullNameOfTheNextPersonThatYoudLikeToCheckPage(fullName: string): Promise<void> {
+  async completeNextPersonToCheckNamePage(fullName: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
     
     await this.type(this.nameField, fullName);

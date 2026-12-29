@@ -14,7 +14,7 @@ export class ukvietWhoAreYouPage extends basePage {
       : 'Who are you? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async completeWhoAreYouPage(answer: string): Promise<void> {
+  async completeReporterRolePage(answer: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.selectCheckboxOrRadioOptionWithText(answer);
