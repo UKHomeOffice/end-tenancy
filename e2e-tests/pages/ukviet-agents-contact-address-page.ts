@@ -14,7 +14,7 @@ export class ukvietAgentsContactAddressPage extends basePage {
       : 'Agent’s contact address – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async answerAgentContactAddress(addressLine1: string, addressLine2: string, town: string, postcode: string): Promise<void> {
+  async completeAgentsContactAddressPage(addressLine1: string, addressLine2: string, town: string, postcode: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.fillAddress('agent-', addressLine1, addressLine2, town, postcode);

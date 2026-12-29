@@ -23,7 +23,7 @@ export class ukvietAgentDetailsPage extends basePage {
       : 'Agent details – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async answerAgentDetails(fullName: string, companyName: string, email: string, phoneNo: string): Promise<void> {
+  async completeAgentDetailsPage(fullName: string, companyName: string, email: string, phoneNo: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.type(this.fullNameField, fullName);

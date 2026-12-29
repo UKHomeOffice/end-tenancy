@@ -17,7 +17,9 @@ export class ukvietWhatsTheNameOfTheNextPersonYouThinkIsDisqualifiedFromRentingP
       : 'What’s the name of the next person you think is disqualified from renting? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async answerNextPersonDisqualified(fullName: string): Promise<void> {
+  async completeWhatsTheNameOfTheNextPersonYouThinkIsDisqualifiedFromRentingPage(fullName: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.type(this.nameField, fullName);
     await this.clickContinueButton();
   }

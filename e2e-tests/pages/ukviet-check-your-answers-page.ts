@@ -42,14 +42,14 @@ export class ukvietCheckYourAnswersPage extends basePage {
     return (await section.textContent())?.trim() ?? null;
   }
 
-  async answerConfirmReportSubmission(): Promise<void> {
+  async completeCheckYourAnswersPageConfirmReportSubmission(): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.declarationCheckbox.check();
     await this.clickSubmitOrConfirmSubmissionButton();
   }
 
-  async answerContinueToDeclaration(): Promise<void> {
+  async completeCheckYourAnswersPageContinueToDeclaration(): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
     
     if (await this.continueToDeclarationInput.count()) {
@@ -60,7 +60,7 @@ export class ukvietCheckYourAnswersPage extends basePage {
     await this.continueToDeclarationButton.click();
   }
 
-  async answerChangeTenancyStartDate(): Promise<void> {
+  async completeCheckYourAnswersPageChangeTenancyStartDate(): Promise<void> {
     await this.tenancyStartChangeLink.click();
   }
 

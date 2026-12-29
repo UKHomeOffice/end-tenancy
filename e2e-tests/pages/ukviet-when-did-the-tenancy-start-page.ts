@@ -14,7 +14,9 @@ export class ukvietWhenDidTheTenancyStartPage extends basePage {
       : 'When did the tenancy start? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async answerWhenDidTenancyStart(date: string): Promise<void> {
+  async completeWhenDidTheTenancyStartPage(date: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.enterDateForField('tenancy-start', date);
     await this.clickContinueButton();
   }

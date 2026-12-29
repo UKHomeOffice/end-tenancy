@@ -27,6 +27,7 @@
     "test:cucumber": "cucumber-js -f @cucumber/pretty-formatter \"test/_acceptance/features/*.feature\" --require test/_acceptance/test.setup.js --require \"test/_acceptance/step_definitions/**/*.js\" --tags $TAGS",
     "bddgen": "bddgen",
     "test:e2e": "bddgen && playwright test",
+    "test:e2e:ci": "bddgen && playwright test --grep UkvietRegression",
     "test:e2e:headed": "bddgen && playwright test --headed",
     "test:e2e:debug": "bddgen && playwright test --debug",
     "test:e2e:report": "playwright show-report",

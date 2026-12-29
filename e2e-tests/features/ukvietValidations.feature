@@ -1,7 +1,6 @@
 @UkvietRegression
 Feature: UKVIET - UkVI Ending of Tenancy
 
-  @ukviet-validation @journey-request
   Scenario: UKVIET - Field page validation error message
     When I visit the Ukviet ending of tenancy page
     When I select continue

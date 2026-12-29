@@ -17,7 +17,9 @@ export class ukvietWhatsTheNameOfThePersonWhoLeftThePropertyPage extends basePag
       : 'What’s the name of the person who left the property? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async answerEnterNameOfPersonWhoLeft(fullName: string): Promise<void> {
+  async completeWhatsTheNameOfThePersonWhoLeftThePropertyPage(fullName: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.type(this.nameField, fullName);
     await this.clickContinueButton();
   }

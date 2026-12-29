@@ -16,32 +16,32 @@ When('I choose the UKVIET option {string}', async ({ pages }, option: string) =>
 });
 
 When('I enter the UKVIET notice issue date {string}', async ({ pages }, date: string) => {
-  await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.answerIssueDateForDisqualifiedPerson(date);
+  await pages.ukvietWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage.completeWhatWasTheDateOfIssueForTheNoticeOfLettingToADisqualifiedPersonPage(date);
 });
 
 When('I enter UKVIET property address {string}, {string}, {string}, {string}', async ({ pages }, building: string, street: string, town: string, postcode: string) => {
-  await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.answerRenterAddress(building, street, town, postcode);
+  await pages.ukvietWhatsTheAddressOfTheRentalPropertyPage.completeWhatsTheAddressOfTheRentalPropertyPage(building, street, town, postcode);
 });
 
 When('I enter UKVIET {string} person name {string}', async ({ pages }, kind: string, name: string) => {
   switch (kind) {
     case 'request':
-      await pages.ukvietWhatsTheNameOfThePersonYouThinkIsDisqualifiedFromRentingPage.answerEnterNameOfPersonDisqualified(name);
+      await pages.ukvietWhatsTheNameOfThePersonYouThinkIsDisqualifiedFromRentingPage.completeWhatsTheNameOfThePersonYouThinkIsDisqualifiedFromRentingPage(name);
       break;
     case 'next request':
-      await pages.ukvietWhatsTheNameOfTheNextPersonYouThinkIsDisqualifiedFromRentingPage.answerNextPersonDisqualified(name);
+      await pages.ukvietWhatsTheNameOfTheNextPersonYouThinkIsDisqualifiedFromRentingPage.completeWhatsTheNameOfTheNextPersonYouThinkIsDisqualifiedFromRentingPage(name);
       break;
     case 'check':
-      await pages.ukvietWhatsTheFullNameOfThePersonThatYoudLikeToCheckPage.answerNameOfPersonToCheck(name);
+      await pages.ukvietWhatsTheFullNameOfThePersonThatYoudLikeToCheckPage.completeWhatsTheFullNameOfThePersonThatYoudLikeToCheckPage(name);
       break;
     case 'next check':
-      await pages.ukvietWhatsTheFullNameOfTheNextPersonThatYoudLikeToCheckPage.answerNameOfNextPersonToCheck(name);
+      await pages.ukvietWhatsTheFullNameOfTheNextPersonThatYoudLikeToCheckPage.completeWhatsTheFullNameOfTheNextPersonThatYoudLikeToCheckPage(name);
       break;
     case 'report':
-      await pages.ukvietWhatsTheNameOfThePersonWhoLeftThePropertyPage.answerEnterNameOfPersonWhoLeft(name);
+      await pages.ukvietWhatsTheNameOfThePersonWhoLeftThePropertyPage.completeWhatsTheNameOfThePersonWhoLeftThePropertyPage(name);
       break;
     case 'next report':
-      await pages.ukvietWhatsTheNameOfTheNextPersonWhoLeftThePropertyPage.answerNameOfNextPersonToCheck(name);
+      await pages.ukvietWhatsTheNameOfTheNextPersonWhoLeftThePropertyPage.completeWhatsTheNameOfTheNextPersonWhoLeftThePropertyPage(name);
       break;
     default:
       throw new Error(`Unsupported UKVIET person type: ${kind}`);
@@ -50,41 +50,41 @@ When('I enter UKVIET {string} person name {string}', async ({ pages }, kind: str
 
 When('I provide UKVIET information for {string} with date of birth {string} and nationality {string}', async ({ pages }, name: string, dateOfBirth: string, nationality: string) => {
   pages.ukvietCanYouProvideMoreInformationOnPersonPage.personDisqualified(name);
-  await pages.ukvietCanYouProvideMoreInformationOnPersonPage.answerProvideRentalInfo(dateOfBirth, nationality);
+  await pages.ukvietCanYouProvideMoreInformationOnPersonPage.completeCanYouProvideMoreInformationOnPersonPage(dateOfBirth, nationality);
 });
 
 When('I enter the UKVIET departure date {string}', async ({ pages }, date: string) => {
-  await pages.ukvietWhenDidPersonLeavePage.answerWhenDidThePersonLeave(date);
+  await pages.ukvietWhenDidPersonLeavePage.completeWhenDidPersonLeavePage(date);
 });
 
 When('I complete UKVIET agent details with name {string}, company {string}, email {string} and phone {string}', async ({ pages }, name: string, company: string, email: string, phone: string) => {
   email = c.SAS_HOF_EMAIL;
-  await pages.ukvietAgentDetailsPage.answerAgentDetails(name, company, email, phone);
+  await pages.ukvietAgentDetailsPage.completeAgentDetailsPage(name, company, email, phone);
 });
 
 When('I complete the UKVIET agent address with {string}, {string}, {string}, {string}', async ({ pages }, building: string, street: string, town: string, postcode: string) => {
-  await pages.ukvietAgentsContactAddressPage.answerAgentContactAddress(building, street, town, postcode);
+  await pages.ukvietAgentsContactAddressPage.completeAgentsContactAddressPage(building, street, town, postcode);
 });
 
 When('I enter the UKVIET landlord name {string}', async ({ pages }, name: string) => {
-  await pages.ukvietWhatsTheLandlordsNamePage.answerEnterNameOfLandlord(name);
+  await pages.ukvietWhatsTheLandlordsNamePage.completeWhatsTheLandlordsNamePage(name);
 });
 
 When('I complete the UKVIET landlord address with {string}, {string}, {string}, {string}', async ({ pages }, building: string, street: string, town: string, postcode: string) => {
-  await pages.ukvietWhatsTheLandlordsAddressPage.answerLandlordAddress(building, street, town, postcode);
+  await pages.ukvietWhatsTheLandlordsAddressPage.completeWhatsTheLandlordsAddressPage(building, street, town, postcode);
 });
 
 When('I complete UKVIET landlord details with name {string}, company {string}, email {string} and phone {string}', async ({ pages }, name: string, company: string, email: string, phone: string) => {
   email = c.SAS_HOF_EMAIL;
-  await pages.ukvietLandlordDetailsPage.answerLandlordDetails(name, company, email, phone);
+  await pages.ukvietLandlordDetailsPage.completeLandlordDetailsPage(name, company, email, phone);
 });
 
 When('I use the rental property address for my UKVIET address', async ({ pages }) => {
-  await pages.ukvietWhatsYourAddressPage.answerUsePptyAddressProvided();
+  await pages.ukvietWhatsYourAddressPage.completeWhatsYourAddressPageUsingPropertyAddressProvided();
 });
 
 When('I continue to the UKVIET declaration', async ({ pages }) => {
-  await pages.ukvietCheckYourAnswersPage.answerContinueToDeclaration();
+  await pages.ukvietCheckYourAnswersPage.completeCheckYourAnswersPageContinueToDeclaration();
 });
 
 
@@ -93,5 +93,5 @@ When('I submit the UKVIET notice request using the mock service', async ({ pages
 });
 
 When('I submit the UKVIET check or report using the mock service', async ({ pages }) => {
-  await pages.ukvietCheckYourAnswersPage.answerConfirmReportSubmission();
+  await pages.ukvietCheckYourAnswersPage.completeCheckYourAnswersPageConfirmReportSubmission();
 });

@@ -18,7 +18,7 @@ export class ukvietAreThereOtherTenantsAtTheSamePropertyWhoYouThinkMayAlsoBeDisq
     return this.page.getByRole('heading', { level: 2, name: tenantStatus }).isVisible();
   }
 
-  async answerYesOrNo(answer: 'Yes' | 'No'): Promise<void> {
+  async completeAreThereOtherTenantsAtTheSamePropertyWhoYouThinkMayAlsoBeDisqualifiedFromRentingPage(answer: 'Yes' | 'No'): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.selectCheckboxOrRadioOptionWithText(answer);

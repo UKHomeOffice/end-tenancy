@@ -17,7 +17,9 @@ export class ukvietWhatsTheNameOfTheNextPersonWhoLeftThePropertyPage extends bas
       : 'What’s the name of the next person who left the property? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async answerNameOfNextPersonToCheck(fullName: string): Promise<void> {
+  async completeWhatsTheNameOfTheNextPersonWhoLeftThePropertyPage(fullName: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.type(this.nameField, fullName);
     await this.clickContinueButton();
   }

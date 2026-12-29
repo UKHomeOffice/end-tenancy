@@ -35,7 +35,9 @@ export class ukvietWhatDoYouWantToDoPage extends basePage {
 		await this.assertPageTitle(await this.expectedPageTitle());
   }
 
-  async selectJourney(journey: string): Promise<void> {
+  async completeWhatDoYouWantToDoPage(journey: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.selectCheckboxOrRadioOptionWithText(journey);
     await this.clickContinueButton();
   }

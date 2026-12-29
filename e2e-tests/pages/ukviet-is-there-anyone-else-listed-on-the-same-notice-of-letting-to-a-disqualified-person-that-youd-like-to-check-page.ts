@@ -18,7 +18,7 @@ export class ukvietIsThereAnyoneElseListedOnTheSameNoticeOfLettingToADisqualifie
     return this.page.getByRole('heading', { level: 2, name: tenantStatus }).isVisible();
   }
 
-  async answerYesOrNo(answer: string): Promise<void> {
+  async completeIsThereAnyoneElseListedOnTheSameNoticeOfLettingToADisqualifiedPersonThatYoudLikeToCheckPage(answer: string): Promise<void> {
 		await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.selectCheckboxOrRadioOptionWithText(answer);
