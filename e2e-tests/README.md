@@ -31,8 +31,9 @@ secrets for this repository:
   `hof_ukho_gh_app_install_id`: the existing GitHub App credentials, with
   permission to create releases and upload assets in this repository.
 
-The job runs all BDD scenarios, saves a Playwright JSON results summary and a
-build-bound exit status, and generates a single-file Allure report even when
+The job runs the `UkvietRegression` BDD scenarios using `yarn test:e2e:ci`;
+accessibility scenarios are not included. It saves a Playwright JSON results
+summary and a build-bound exit status, and generates a single-file Allure report even when
 tests fail if Allure results exist. It publishes the HTML as a nightly GitHub
 release asset and notifies Slack on success and failure. GitHub release assets
 must be downloaded and opened in a browser; access depends on repository
@@ -46,4 +47,3 @@ logs; no report link is shown when publishing did not succeed.
 `bin/summarise_playwright_report.js` provides the `run`, `publish` and `slack`
 commands used by the nightly pipeline.
 
-Validate the reporting logic locally with `node --test test/nightly-report.test.js`.

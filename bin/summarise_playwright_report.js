@@ -241,31 +241,27 @@ function runNightly({ env = process.env, cwd = process.cwd(), runCommand = runYa
   } else {
     const baseURL = /^https?:\/\//.test(env.NIGHTLY_E2E_BASE_URL)
       ? env.NIGHTLY_E2E_BASE_URL : `https://${env.NIGHTLY_E2E_BASE_URL}`;
-    if (invoke(['bddgen'], { cwd, env }) !== 0) {
-      setupFailed = true;
-    } else {
-      testExit = invoke(['playwright', 'test', '--reporter=line,json,allure-playwright'], {
-        cwd,
-        env: { ...env, CI: 'true', PLAYWRIGHT_BASE_URL: baseURL, PLAYWRIGHT_JSON_OUTPUT_NAME: resultsPath },
-        outputPath
-      });
-      if (testExit !== null) {
-        try {
-          fs.writeFileSync(statusPath, `${buildNumber}:${testExit}\n`);
-        } catch (error) {
-          console.error(`Unable to save Playwright status: ${error.message}`);
-          setupFailed = true;
-        }
-      } else {
-        setupFailed = true;
-      }
+    testExit = invoke(['test:e2e:ci', '--reporter=line,json,allure-playwright'], {
+      cwd,
+      env: { ...env, CI: 'true', PLAYWRIGHT_BASE_URL: baseURL, PLAYWRIGHT_JSON_OUTPUT_NAME: resultsPath },
+      outputPath
+    });
+    if (testExit !== null) {
       try {
-        const output = readOptional(outputPath);
-        if (output) console.log(output.split('\n').slice(-61).join('\n'));
+        fs.writeFileSync(statusPath, `${buildNumber}:${testExit}\n`);
       } catch (error) {
-        console.error(`Unable to read Playwright output: ${error.message}`);
+        console.error(`Unable to save Playwright status: ${error.message}`);
         setupFailed = true;
       }
+    } else {
+      setupFailed = true;
+    }
+    try {
+      const output = readOptional(outputPath);
+      if (output) console.log(output.split('\n').slice(-61).join('\n'));
+    } catch (error) {
+      console.error(`Unable to read Playwright output: ${error.message}`);
+      setupFailed = true;
     }
   }
 
