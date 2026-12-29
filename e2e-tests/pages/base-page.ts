@@ -150,5 +150,3 @@ function getOrdinal(day: number): string {
       return 'th';
   }
 }
-
-
