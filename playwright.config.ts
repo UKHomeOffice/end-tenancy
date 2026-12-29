@@ -65,8 +65,8 @@ export default defineConfig({
         launchOptions: {
           args: ['--start-maximized'],
         },
-        video: 'on-first-retry', //Options => 'on', 'off', 'retain-on-failure' or 'on-first-retry'
-        screenshot: 'only-on-failure', //Options => 'on', 'off', 'only-on-failure' or 'on-first-retry'
+        video: 'on', //Options => 'on', 'off', 'retain-on-failure' or 'on-first-retry'
+        screenshot: 'on', //Options => 'on', 'off', 'only-on-failure' or 'on-first-retry'
       },
     },
   ],
