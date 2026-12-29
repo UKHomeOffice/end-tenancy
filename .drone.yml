@@ -286,9 +286,27 @@ steps:
       - node --version
       - yarn install --frozen-lockfile
       - yarn playwright install --with-deps
+      - apt-get update && apt-get install -y --no-install-recommends default-jre-headless
       - test -s /root/.dockersock/branch_url.txt || (echo "Missing deployed branch URL at /root/.dockersock/branch_url.txt" && exit 1)
       - echo "Running Playwright e2e against https://$(cat /root/.dockersock/branch_url.txt)"
-      - CI=true PLAYWRIGHT_BASE_URL="https://$(cat /root/.dockersock/branch_url.txt)" yarn test:e2e:ci
+      - rm -rf allure-results allure-report
+      - |
+        set +e
+        CI=true PLAYWRIGHT_BASE_URL="https://$(cat /root/.dockersock/branch_url.txt)" yarn test:e2e:ci
+        test_exit=$?
+        report_exit=1
+        if [ -d allure-results ] && find allure-results -name '*-result.json' -print -quit | grep -q .; then
+          yarn allure:generate
+          report_exit=$?
+        else
+          echo "No Allure results were produced; report cannot be generated." >&2
+        fi
+        set -e
+        if [ "$test_exit" -ne 0 ]; then exit "$test_exit"; fi
+        if [ "$report_exit" -ne 0 ]; then
+          echo "Allure report generation failed." >&2
+          exit "$report_exit"
+        fi
     when:
       branch:
         <<: *include_default_and_feature_branches
@@ -305,6 +323,7 @@ steps:
       branch:
         <<: *include_default_and_feature_branches
       event: pull_request
+      status: [success, failure]
     depends_on:
       - e2e_tests
 
@@ -315,18 +334,19 @@ steps:
       - name: dockersock
         path: /root/.dockersock
     commands:
-      - apk add --no-cache bash curl jq zip
+      - apk add --no-cache bash curl jq
       - test -n "$DRONE_PULL_REQUEST" || (echo "Missing DRONE_PULL_REQUEST. This step only supports pull_request builds." && exit 1)
       - export DRONE_REPO="$${DRONE_REPO:-$GIT_REPO}"
       - test -n "$DRONE_REPO" || (echo "Missing repository slug (DRONE_REPO/GIT_REPO)." && exit 1)
       - test -s /root/.dockersock/github_app_token.txt || (echo "Missing GitHub App token file from generate_github_app_token step." && exit 1)
       - export GITHUB_APP_TOKEN="$(cat /root/.dockersock/github_app_token.txt)"
+      - trap 'rm -f /root/.dockersock/github_app_token.txt' EXIT
       - bash bin/publish_e2e_test_report.sh
-      - rm -f /root/.dockersock/github_app_token.txt
     when:
       branch:
         <<: *include_default_and_feature_branches
       event: pull_request
+      status: [success, failure]
     depends_on:
       - generate_github_app_token
 

@@ -30,7 +30,6 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 1,
   reporter: [
     ['list'],
-    ['html', { open: 'never' }],
     ['allure-playwright', {
       resultsDir: 'allure-results',
       detail: true,

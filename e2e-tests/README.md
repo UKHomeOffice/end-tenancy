@@ -16,7 +16,12 @@ accessibility tests submit reports, so use only an approved test environment.
 
 For an Allure report, run `yarn allure:generate`, then open
 `allure-report/index.html` or run `yarn allure:open`. Java is required.
-`yarn test:e2e:report` continues to open the existing Playwright HTML report.
+`yarn test:e2e:report` generates and opens the Allure report.
+
+Pull request builds generate the same single-file Allure report after the
+regression tests, including failed runs when results exist. The report is
+published as a GitHub release asset and linked in a PR comment. Download the
+HTML file and open it in a browser.
 
 ## Nightly Drone job
 

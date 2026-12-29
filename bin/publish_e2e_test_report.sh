@@ -8,13 +8,13 @@ set -euo pipefail
 : "${DRONE_BUILD_NUMBER:?Missing DRONE_BUILD_NUMBER}"
 : "${DRONE_BUILD_LINK:?Missing DRONE_BUILD_LINK}"
 
-if [ ! -d "playwright-report" ]; then
-  echo "Missing playwright-report directory"
+REPORT_FILE="allure-report/index.html"
+if [ ! -s "$REPORT_FILE" ]; then
+  echo "Missing single-file Allure report at ${REPORT_FILE}" >&2
   exit 1
 fi
 
-REPORT_ARCHIVE="playwright-report-pr-${DRONE_PULL_REQUEST}-${DRONE_BUILD_NUMBER}.zip"
-zip -r "$REPORT_ARCHIVE" playwright-report
+REPORT_ASSET="allure-report-pr-${DRONE_PULL_REQUEST}-build-${DRONE_BUILD_NUMBER}.html"
 
 GH_API="https://api.github.com/repos/${DRONE_REPO}"
 TAG_NAME="pr-${DRONE_PULL_REQUEST}-playwright-report"
@@ -30,7 +30,7 @@ if [ "$RELEASE_HTTP_CODE" = "404" ]; then
     -H "Authorization: Bearer ${GITHUB_APP_TOKEN}" \
     -H "Accept: application/vnd.github+json" \
     "${GH_API}/releases" \
-    -d "$(jq -n --arg tag "$TAG_NAME" --arg name "Playwright Report PR #${DRONE_PULL_REQUEST}" '{tag_name:$tag,name:$name,prerelease:true,draft:false}')")"
+    -d "$(jq -n --arg tag "$TAG_NAME" --arg name "Allure Report PR #${DRONE_PULL_REQUEST}" '{tag_name:$tag,name:$name,prerelease:true,draft:false}')")"
 fi
 
 if ! [[ "$RELEASE_HTTP_CODE" =~ ^2 ]]; then
@@ -56,21 +56,20 @@ if [ -z "$RELEASE_ID" ]; then
   exit 1
 fi
 
-for ASSET_ID in $(jq -r --arg prefix "playwright-report-pr-${DRONE_PULL_REQUEST}-" '.assets[]? | select(.name | startswith($prefix)) | .id' "$RELEASE_RESPONSE_FILE"); do
-  curl -sS -X DELETE \
-    -H "Authorization: Bearer ${GITHUB_APP_TOKEN}" \
-    -H "Accept: application/vnd.github+json" \
-    "${GH_API}/releases/assets/${ASSET_ID}" >/dev/null
-done
+OLD_ASSET_IDS="$(jq -r \
+  --arg old_prefix "playwright-report-pr-${DRONE_PULL_REQUEST}-" \
+  --arg new_prefix "allure-report-pr-${DRONE_PULL_REQUEST}-build-" \
+  '.assets[]? | select((.name | startswith($old_prefix)) or (.name | startswith($new_prefix))) | .id' \
+  "$RELEASE_RESPONSE_FILE")"
 
 rm -f "$RELEASE_RESPONSE_FILE"
 
 ASSET_RESPONSE_FILE="$(mktemp)"
 UPLOAD_HTTP_CODE="$(curl -sS -o "$ASSET_RESPONSE_FILE" -w "%{http_code}" -X POST \
   -H "Authorization: Bearer ${GITHUB_APP_TOKEN}" \
-  -H "Content-Type: application/zip" \
-  --data-binary @"${REPORT_ARCHIVE}" \
-  "https://uploads.github.com/repos/${DRONE_REPO}/releases/${RELEASE_ID}/assets?name=${REPORT_ARCHIVE}")"
+  -H "Content-Type: text/html" \
+  --data-binary @"${REPORT_FILE}" \
+  "https://uploads.github.com/repos/${DRONE_REPO}/releases/${RELEASE_ID}/assets?name=${REPORT_ASSET}")"
 
 if ! [[ "$UPLOAD_HTTP_CODE" =~ ^2 ]]; then
   echo "Failed to upload report asset (HTTP ${UPLOAD_HTTP_CODE})"
@@ -95,7 +94,7 @@ if [ -z "$DOWNLOAD_URL" ]; then
 fi
 
 COMMENT_BODY=$(cat <<EOF
-Playwright HTML report for this PR build is available here:
+Allure report for this PR build (download and open in a browser):
 * ${DOWNLOAD_URL}
 
 Drone build: ${DRONE_BUILD_LINK}
@@ -120,6 +119,13 @@ if [ -z "$GH_COMMENT_URL" ]; then
   echo "$GH_COMMENT_RESPONSE"
   exit 1
 fi
+
+for ASSET_ID in $OLD_ASSET_IDS; do
+  curl -fsS -o /dev/null -X DELETE \
+    -H "Authorization: Bearer ${GITHUB_APP_TOKEN}" \
+    -H "Accept: application/vnd.github+json" \
+    "${GH_API}/releases/assets/${ASSET_ID}"
+done
 
 echo "Uploaded report asset: ${DOWNLOAD_URL}"
 echo "Posted PR comment: ${GH_COMMENT_URL}"
