@@ -1,13 +1,8 @@
 @UkvietRegression
 Feature: UKVIET - UkVI Ending of Tenancy
 
-  Background:
-    Given Test data has been created for "UKVIET" scenarios
-
-  @ukviet-validation @journey-request
   Scenario: UKVIET - Field page validation error message
-    Given I selected the data for scenario "1" - "Request a notice - Multiple tenants - Landlord"
-    And I visit the Ukviet ending of tenancy page
+    When I visit the Ukviet ending of tenancy page
     When I select continue
     Then I see "There’s a problem" error header message displayed for ukvi
     And I see "Select an option" error message displayed for ukvi

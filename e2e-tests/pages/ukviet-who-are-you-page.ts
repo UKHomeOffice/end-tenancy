@@ -6,12 +6,18 @@ export class ukvietWhoAreYouPage extends basePage {
     super(page);
   }
 
-  async answerWhoAreYou(answer: string): Promise<void> {
-    await this.selectRadioByLabel(answer);
-    await this.clickContinueButton();
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Who are you? – Ending a tenancy due to immigration status – GOV.UK'
+      : 'Who are you? – Ending a tenancy due to immigration status – GOV.UK';
   }
 
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle('Who are you? – Ending a tenancy due to immigration status');
+  async completeReporterRolePage(answer: string): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
+    await this.selectCheckboxOrRadioOptionWithText(answer);
+    await this.clickContinueButton();
   }
 }

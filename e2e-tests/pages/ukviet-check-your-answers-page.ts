@@ -4,10 +4,32 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
 export class ukvietCheckYourAnswersPage extends basePage {
   readonly checkYourAnswersHeading: Locator;
+  readonly declarationCheckbox: Locator;
+  readonly continueToDeclarationInput: Locator;
+  readonly continueToDeclarationButton: Locator;
+  readonly tenancyStartChangeLink: Locator;
+  readonly updatedTenancyStartDate: Locator;
 
   constructor(page: Page) {
     super(page);
     this.checkYourAnswersHeading = page.getByRole('heading', { level: 1, name: 'Check your answers' });
+    this.declarationCheckbox = page.locator('#declaration');
+    this.continueToDeclarationInput = page.locator("input[value='Continue to declaration']");
+    this.continueToDeclarationButton = page.getByRole('button', { name: 'Continue to declaration' });
+    this.tenancyStartChangeLink = page.locator('[id="tenancy-start-change-"]');
+    this.updatedTenancyStartDate = page
+      .locator('dt')
+      .filter({ hasText: 'Tenancy start' })
+      .locator('xpath=following-sibling::dd[1]')
+      .first();
+  }
+
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? 'Error: Check your answers – Ending a tenancy due to immigration status – GOV.UK'
+      : 'Check your answers – Ending a tenancy due to immigration status – GOV.UK';
   }
 
   async getSectionName(header: string): Promise<string | null> {
@@ -20,33 +42,30 @@ export class ukvietCheckYourAnswersPage extends basePage {
     return (await section.textContent())?.trim() ?? null;
   }
 
-  async answerConfirmReportSubmission(): Promise<void> {
-    await this.page.locator('#declaration').check();
+  async completeConfirmReportSubmissionPage(): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+
+    await this.declarationCheckbox.check();
     await this.clickSubmitOrConfirmSubmissionButton();
   }
 
-  async answerContinueToDeclaration(): Promise<void> {
-    const button = this.page.locator("input[value='Continue to declaration']");
-
-    if (await button.count()) {
-      await button.click();
+  async completeContinueToDeclarationPage(): Promise<void> {
+		await this.assertPageTitle(await this.expectedPageTitle());
+    
+    if (await this.continueToDeclarationInput.count()) {
+      await this.continueToDeclarationInput.click();
       return;
     }
 
-    await this.page.getByRole('button', { name: 'Continue to declaration' }).click();
+    await this.continueToDeclarationButton.click();
   }
 
-  async answerChangeTenancyStartDate(): Promise<void> {
-    await this.page.locator('[id="tenancy-start-change-"]').click();
+  async completeChangeTenancyStartDatePage(): Promise<void> {
+    await this.tenancyStartChangeLink.click();
   }
 
   async getUpdatedTenancyStartDate(): Promise<string> {
-    const value = await this.page
-      .locator('dt')
-      .filter({ hasText: 'Tenancy start' })
-      .locator('xpath=following-sibling::dd[1]')
-      .first()
-      .textContent();
+    const value = await this.updatedTenancyStartDate.textContent();
 
     return (value ?? '').trim();
   }
@@ -58,15 +77,15 @@ export class ukvietCheckYourAnswersPage extends basePage {
   async assertSectionsForJourney(journey: string): Promise<void> {
     const required: string[] = [c.KEY_DETAILS, c.LANDLORD_DETAILS];
 
-    if (journey === c.REQUEST_NOTICE) {
+    if (journey.includes(c.REQUEST_NOTICE)) {
       required.splice(1, 0, c.NOTICE_REQUESTED_FOR_DETAILS);
     }
 
-    if (journey === c.CHECK_PERSON_IS_DISQUALIFIED) {
+    if (journey.includes(c.CHECK_PERSON_IS_DISQUALIFIED)) {
       required.push(c.TENANTS_YOU_ARE_CHECKING);
     }
 
-    if (journey === c.REPORT_DISQUALIFIED_PERSON) {
+    if (journey.includes(c.REPORT_DISQUALIFIED_PERSON)) {
       required.push(c.TENANTS_WHO_HAVE_LEFT);
     }
 
@@ -76,9 +95,5 @@ export class ukvietCheckYourAnswersPage extends basePage {
         throw new Error(`Section mismatch. Expected "${section}" but found "${actual}"`);
       }
     }
-  }
-
-  async assertPageTitle(): Promise<void> {
-    await super.assertPageTitle('Check your answers – Ending a tenancy due to immigration status');
   }
 }
